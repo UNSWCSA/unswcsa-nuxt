@@ -4,6 +4,8 @@ export const navItems = [
   { path: '/team', label: '部门与团队' },
   { path: '/activities', label: '全部活动' },
   { path: '/join', label: '加入我们' },
+  { path: '/discount', label: '折扣清单' },
+  { path: '/merchandise', label: '学联周边' },
 ] as const
 
 export interface Social {
@@ -21,6 +23,38 @@ export const socials: Social[] = [
   { name: '小红书', qr: '/brand/social/RedNot.png', url: 'https://www.xiaohongshu.com/user/profile/6421819f0000000012011907' },
   { name: '微信公众号', qr: '/brand/social/WeChat.png', scanWith: '微信' },
   { name: '抖音', qr: '/brand/social/Tiktok.png', scanWith: '抖音' },
+]
+
+export interface MerchandiseImage {
+  src: string
+  label: string
+  width: number
+  height: number
+}
+
+export const merchandise: { name: string, images: MerchandiseImage[] }[] = [
+  {
+    name: '联名冲锋衣',
+    images: [
+      { src: '/images/merchandise/jacket-black.jpg', label: '黑色', width: 2276, height: 1280 },
+      { src: '/images/merchandise/jacket-glacier-grey.jpg', label: '冰川灰', width: 2276, height: 1280 },
+    ],
+  },
+  {
+    name: '微信红包封面',
+    images: [
+      { src: '/images/merchandise/red-packet-lion-open.jpg', label: '小狮子 · 点开红包', width: 532, height: 800 },
+      { src: '/images/merchandise/red-packet-lion-chat.jpg', label: '小狮子 · 聊天框', width: 909, height: 469 },
+      { src: '/images/merchandise/red-packet-fortune-open.jpg', label: '马上发财 · 点开红包', width: 522, height: 796 },
+      { src: '/images/merchandise/red-packet-fortune-chat.jpg', label: '马上发财 · 聊天框', width: 881, height: 413 },
+    ],
+  },
+  {
+    name: '钥匙扣',
+    images: [
+      { src: '/images/merchandise/keychain-ask-me.png', label: '蓝色 / 黄色', width: 1536, height: 1024 },
+    ],
+  },
 ]
 
 export const introText
