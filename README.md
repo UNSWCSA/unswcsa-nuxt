@@ -18,6 +18,17 @@ node .output/server/index.mjs     # 启动生产服务（PORT / HOST 环境变�
 - 既连不上上游、也没有快照时，活动页显示「暂时无法加载」和重试按钮，首页不显示「最新活动」。
 - `/about`、`/join`、`/admin` 不依赖实时数据，构建时预渲染为静态文件；其余页面按请求渲染。
 
+## 折扣清单与地图
+
+`/discount` 的商家数据在 `app/data/discounts.ts`，logo 在 `public/images/discount/`。
+
+- 地图使用 OpenStreetMap（Leaflet），无需 key。
+- 新增商家请填 `address` 和 `position`（在 Google 地图上右键店铺即可复制坐标）；没有 `position` 时地图上不显示标点。
+- `placeId`（可选）让「在 Google 地图中打开」直达该店铺，用 [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) 查询；不填则按店名和地址搜索。
+- 对商家是否营业、地址等有疑问时填 `issue`（如 `可能已停业`）：列表中变灰并显示该文字，地图上不显示；核实后删除即恢复。
+- `validUntil` 过期后商家自动隐藏；`unconfirmed` 会提示访客先向商家确认。
+- 现有坐标来自 NSW Spatial Services 地址点数据和 OpenStreetMap。
+
 ## SEO
 
 使用 Nuxt SEO 的独立模块：`@nuxtjs/sitemap`、`@nuxtjs/robots`、`nuxt-schema-org`、`nuxt-seo-utils`，共用 `nuxt.config.ts` 中的 `site` 配置（站点地址、名称、描述、语言）。
@@ -43,6 +54,7 @@ node .output/server/index.mjs     # 启动生产服务（PORT / HOST 环境变�
 
 ## 结构
 
+- `app/data/discounts.ts`：合作商家与优惠
 - `app/data/site.ts`：全部静态内容（部门、荣誉、团队、FAQ 等）
 - `app/pages/`：首页、关于我们、部门与团队、全部活动、加入我们、admin 占位页
 - `app/layouts/default.vue` + `app/components/`：页头、页脚、常驻 hero（各页通过 `definePageMeta({ hero })` 声明标题）等

@@ -44,7 +44,6 @@ export default defineNuxtConfig({
     // and served as static files; everything else is rendered per request.
     '/about': { prerender: true },
     '/join': { prerender: true },
-    '/discount': { prerender: true },
     '/merchandise': { prerender: true },
     // Placeholder back office: keep it out of search results and the sitemap.
     '/admin': { prerender: true, robots: false },
