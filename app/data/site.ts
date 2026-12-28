@@ -117,9 +117,11 @@ export const honors: [number, string][] = [
   [2025, '社团卓越纪念奖'],
   [2026, '校园世界杯足球赛冠军'],
   [2026, '跨校世界杯足球赛冠军'],
+  [2026, '重点杰出国际影响力项目奖'],
+  [2026, '学生创意影响力奖'],
 ]
 
-export const featuredHonors = honors.filter((_, i) => [0, 4, 5, 6].includes(i))
+export const featuredHonors = honors.filter((_, i) => [0, 4, 5, 6, 11, 12].includes(i))
 
 export const missions = [
   {
