@@ -138,22 +138,19 @@ useSeoMeta({
 }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary::after {
-  content: '+';
+  /* Icon drawn with gradients: a text "+" sits off-centre depending on the font. */
+  --bar: linear-gradient(var(--brand-red) 0 0) center / 12px 2px no-repeat;
+  content: '';
   position: absolute;
   right: 22px;
   top: 50%;
   transform: translateY(-50%);
   width: 28px;
   height: 28px;
-  display: grid;
-  place-items: center;
   border-radius: 50%;
-  background: #fff;
-  color: var(--brand-red);
-  font-size: 1.2rem;
-  transition: transform 0.2s;
+  background: var(--bar), linear-gradient(var(--brand-red) 0 0) center / 2px 12px no-repeat, #fff;
 }
-.faq-list details[open] summary::after { content: '−'; background: var(--pale); }
+.faq-list details[open] summary::after { background: var(--bar), var(--pale); }
 .faq-list details p { padding: 0 24px 22px; color: var(--muted); margin: 0; }
 
 @media (max-width: 760px) {
