@@ -5,6 +5,7 @@ const route = useRoute()
 const menuOpen = ref(false)
 const scrolled = ref(false)
 const toggleRef = ref<HTMLButtonElement>()
+const navRef = ref<HTMLElement>()
 
 watch(() => route.path, () => (menuOpen.value = false))
 
@@ -14,12 +15,21 @@ function onKey(e: KeyboardEvent) {
     toggleRef.value?.focus()
   }
 }
+/** Tapping anywhere outside the open menu closes it. The toggle handles its own clicks. */
+function onPointerDown(e: PointerEvent) {
+  const target = e.target as Node
+  if (menuOpen.value && !navRef.value?.contains(target) && !toggleRef.value?.contains(target)) menuOpen.value = false
+}
 const onScroll = () => (scrolled.value = window.scrollY > 8)
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  document.addEventListener('pointerdown', onPointerDown)
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  document.removeEventListener('pointerdown', onPointerDown)
+})
 
 const isActive = (path: string) => (path === '/' ? route.path === '/' : route.path.startsWith(path))
 </script>
@@ -40,7 +50,7 @@ const isActive = (path: string) => (path === '/' ? route.path === '/' : route.pa
       >
         <span class="burger" :class="{ open: menuOpen }" aria-hidden="true"><i /><i /><i /></span>
       </button>
-      <nav id="primary-navigation" class="primary-nav" :class="{ 'is-open': menuOpen }" aria-label="主导航">
+      <nav id="primary-navigation" ref="navRef" class="primary-nav" :class="{ 'is-open': menuOpen }" aria-label="主导航">
         <NuxtLink v-for="item in navItems" :key="item.path" :to="item.path" :class="{ active: isActive(item.path) }">
           {{ item.label }}
         </NuxtLink>
