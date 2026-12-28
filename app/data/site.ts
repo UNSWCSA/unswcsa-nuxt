@@ -25,6 +25,12 @@ export const socials: Social[] = [
   { name: '抖音', qr: '/brand/social/Tiktok.png', scanWith: '抖音' },
 ]
 
+export const contacts: { label: string, value: string, href?: string, note?: string }[] = [
+  { label: '学联邮箱', value: 'unswcsa.exec@gmail.com', href: 'mailto:unswcsa.exec@gmail.com' },
+  { label: '学联客服（微信）', value: 'UNSWCSA_Pipi' },
+  { label: '商业合作（微信）', value: 'unswcsa01', note: '添加请备注来意' },
+]
+
 export interface MerchandiseImage {
   src: string
   label: string

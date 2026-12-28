@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navItems, socials } from '~/data/site'
+import { contacts, navItems, socials } from '~/data/site'
 
 const year = new Date().getFullYear()
 </script>
@@ -45,6 +45,19 @@ const year = new Date().getFullYear()
             </template>
           </template>
         </div>
+        <div class="footer-contact">
+          <p class="footer-label">联系我们</p>
+          <dl>
+            <div v-for="c in contacts" :key="c.label">
+              <dt>{{ c.label }}</dt>
+              <dd>
+                <a v-if="c.href" :href="c.href">{{ c.value }}</a>
+                <span v-else class="contact-id">{{ c.value }}</span>
+                <small v-if="c.note">（{{ c.note }}）</small>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -85,6 +98,12 @@ const year = new Date().getFullYear()
 .qr-trigger:focus-visible { outline-color: #fff; }
 .qr-trigger { align-self: flex-start; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 
+.footer-contact dl { display: grid; gap: 12px; margin: 0; }
+.footer-contact dt { font-size: 0.78rem; color: #b9c8ee; }
+.footer-contact dd { margin: 0; }
+.footer-contact small { font-size: 0.78rem; color: #b9c8ee; }
+.contact-id { opacity: 0.88; user-select: all; }
+
 /* QR popover (native Popover API: light-dismiss and Esc for free).
    Fallback: centered over a dimmed page. With CSS anchor positioning: above its link. */
 .qr-popover {
@@ -120,6 +139,6 @@ const year = new Date().getFullYear()
 }
 
 @media (max-width: 760px) {
-  .footer-cols { gap: 48px; }
+  .footer-cols { flex-wrap: wrap; gap: 32px 48px; }
 }
 </style>
